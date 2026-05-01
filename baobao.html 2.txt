@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>给毛毛大王道歉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: #ffe6f0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 文字弹窗 */
+        .text-pop {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px #ffb3cc;
+            width: 88%;
+            text-align: center;
+            font-size: 19px;
+            color: #d83a70;
+            line-height: 1.9;
+            margin-bottom: 50px;
+        }
+        /* 按钮容器 */
+        .btn-box {
+            display: flex;
+            gap: 30px;
+            transition: all 0.4s ease;
+        }
+        button {
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .btn-ok {
+            background: #ff709e;
+            color: #fff;
+        }
+        .btn-no {
+            background: #dddddd;
+            color: #444;
+        }
+        /* 爱心小熊 */
+        .bear {
+            display: none;
+            font-size: 130px;
+            margin-top: 40px;
+            animation: bounce 1s infinite alternate;
+        }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+        /* 飘落亲亲弹窗 */
+        .drop-item {
+            position: fixed;
+            font-size: 22px;
+            color: #ff4488;
+            left: random(100vw);
+            pointer-events: none;
+            animation: dropFall linear forwards;
+        }
+        @keyframes dropFall {
+            0% {
+                top: -40px;
+                opacity: 1;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+        .hide {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 道歉字幕弹窗 -->
+    <div class="text-pop">
+        亲爱的毛毛大王请原谅我的所有小缺点<br>我真的很想和你走下去！
+    </div>
+
+    <!-- 两个选择按钮 -->
+    <div class="btn-box" id="btnBox">
+        <button class="btn-ok" id="btnOk">原谅你啦</button>
+        <button class="btn-no" id="btnNo">不可能原谅你💢</button>
+    </div>
+
+    <!-- 爱心小熊 -->
+    <div class="bear" id="bear">🧸</div>
+
+<script>
+    let btnOk = document.getElementById('btnOk');
+    let btnNo = document.getElementById('btnNo');
+    let btnBox = document.getElementById('btnBox');
+    let bear = document.getElementById('bear');
+
+    let loopCount = 0;
+    const maxLoop = 4; // 固定循环4次
+
+    btnNo.onclick = function(){
+        if(loopCount >= maxLoop) return;
+
+        loopCount++;
+        // 原谅按钮变大 不原谅变小
+        let scaleOk = 1 + loopCount * 0.25;
+        let scaleNo = 1 - loopCount * 0.2;
+
+        btnOk.style.transform = `scale(${scaleOk})`;
+        btnNo.style.transform = `scale(${scaleNo})`;
+
+        // 循环4次后执行收尾
+        if(loopCount >= maxLoop){
+            setTimeout(()=>{
+                // 不可能原谅按钮消失
+                btnNo.classList.add('hide');
+                // 原谅按钮撑满屏幕一半
+                btnOk.style.width = '50vw';
+                btnOk.style.height = '40vh';
+                btnOk.style.borderRadius = '20px';
+                btnOk.style.fontSize = '26px';
+                btnOk.style.transform = 'scale(1)';
+
+                // 显示2秒后 按钮消失 出小熊
+                setTimeout(()=>{
+                    btnBox.classList.add('hide');
+                    bear.style.display = 'block';
+                    // 开始掉落💗亲亲宝宝
+                    startDrop();
+                }, 2000);
+            }, 400);
+        }
+    };
+
+    // 全屏掉落 💗亲亲宝宝
+    function startDrop(){
+        setInterval(()=>{
+            let item = document.createElement('div');
+            item.className = 'drop-item';
+            item.innerText = '💗亲亲宝宝';
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(item);
+
+            // 清理DOM
+            setTimeout(()=>{
+                item.remove();
+            }, 5000);
+        }, 250);
+    }
+</script>
+
+</body>
+</html>
